@@ -1,1 +1,50 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PS Studio Video HP v2</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0b0d12;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    #app {
+      width: 100%;
+      min-height: 100%;
+    }
+    .loader-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      gap: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="loader-box" id="bootStatus">
+      <div>Memuat PS Studio v2...</div>
+    </div>
+  </div>
+  <script type="module">
+    const BASE = "https://ps-studio-eight.vercel.app/m/";
+    import(BASE + "app.mjs").catch((err) => {
+      document.getElementById("bootStatus").innerHTML =
+        "<div style='color:#ff6b6b'>Gagal memuat mesin studio:</div><pre style='font-size:12px;white-space:pre-wrap'>" +
+        err.message +
+        "</pre>";
+    });
+  </script>
+</body>
+</html>
